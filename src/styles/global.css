@@ -4803,7 +4803,11 @@ i.flow-out,
 }
 
 .gate.gate-choose {
-  background: radial-gradient(120% 70% at 50% 0%, #1a3d31, #0a1612 55%, #000 100%);
+  /* verde da fazenda em cima, preto do drone embaixo: a passagem acontece no meio da tela */
+  background:
+    radial-gradient(90% 40% at 50% 0%, rgb(201 164 106 / 12%), transparent 70%),
+    linear-gradient(180deg, #1f4a3b 0%, #18392d 22%, #10261e 40%, #0a1813 50%, #050c09 60%, #020403 72%, #000 85%);
+  background-attachment: fixed;
 }
 
 html.is-aero,
@@ -4813,4 +4817,9 @@ html.is-aero body {
 
 .aero select.input {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.gate.gate-choose .gate-inner {
+  min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 64px);
+  justify-content: center;
 }

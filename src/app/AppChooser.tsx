@@ -27,7 +27,7 @@ export function AppChooser({ farm }: { farm: ReactNode }) {
     return (
       <div className="gate gate-choose" data-testid="app-chooser">
         <div className="gate-inner">
-          <div className="gate-brand" style={{ marginTop: 24 }}>
+          <div className="gate-brand">
             <div className="brand-name">ARGO</div>
             <div className="byline">by Luiz Ferreira</div>
           </div>

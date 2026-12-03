@@ -13,6 +13,12 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.34.1',
+    date: '2026-12-04',
+    title: 'Tela de escolha com degradê',
+    items: ['"Em qual área você quer entrar?" agora tem degradê do verde (Fazendas) para o preto (Aeroagrícola) a partir do meio da tela, com as opções centralizadas.'],
+  },
+  {
     version: '0.34.0',
     date: '2026-12-03',
     title: 'ARGO Aeroagrícola: serviço de drone',
