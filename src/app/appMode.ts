@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 
 /**
- * Qual aplicativo está aberto: ARGO Fazenda (gestão pecuária) ou ARGO Aeroagrícola (drones).
+ * Qual aplicativo está aberto: ARGO Fazendas (gestão pecuária) ou ARGO Aeroagrícola (serviço de drone).
  * A escolha vale para a sessão: ao abrir o app de novo (depois de fechado), a escolha é pedida outra vez.
  * Recarregar a página (ex.: ao atualizar o app) mantém a escolha.
  */
@@ -29,7 +29,7 @@ export function writeAppMode(mode: AppMode | null) {
 
 export interface AppModeValue {
   mode: AppMode
-  /** Volta à tela de escolha (ARGO Fazenda × ARGO Aeroagrícola). */
+  /** Volta à tela "Em qual área você quer entrar?". */
   switchApp: () => void
 }
 

@@ -62,6 +62,18 @@ src/
 6. **Valores financeiros** serão gravados em **centavos (inteiros)** para evitar erros de arredondamento.
    Pagamentos parciais serão registros próprios ligados à conta a receber. O saldo é calculado e nunca sobrescrito.
 
+## Áreas do app: ARGO Fazendas × ARGO Aeroagrícola
+
+- A abertura pergunta "Em qual área você quer entrar?" (`src/app/AppChooser.tsx`). A escolha vale para a sessão
+  (`sessionStorage`): recarregar mantém; fechar e abrir o app pergunta de novo. "Trocar de área" volta à pergunta.
+- **ARGO Fazendas** = o app de sempre (`FarmGate` + router da fazenda). Nada mudou nele.
+- **ARGO Aeroagrícola** (`src/modules/aero`) = serviço de drone, com router próprio (`aero/routes.tsx`), tema
+  preto/grafite/branco (variáveis CSS redefinidas dentro de `.aero`) e **dados próprios, sem `farmId`**
+  (banco v16): `aeroClients`, `aeroProperties`, `aeroFields` (talhão, área em centésimos de ha, contorno opcional),
+  `aeroServices` (agenda) e `aeroApplications` (área EFETIVAMENTE aplicada). Um cliente do drone nunca vira
+  fazenda da gestão pecuária. Regras em `aero/aero.ts` (Repository, idempotência pela chave do formulário).
+- As tabelas do Aeroagrícola estão em `ENTITY_NAMES`: entram no backup e na fila de sincronização como as demais.
+
 ## Fazendas e entrada no app
 
 - Todo dado de negócio pertence a uma fazenda (`farmId`). As telas só mostram a fazenda aberta (`useFarm()`).

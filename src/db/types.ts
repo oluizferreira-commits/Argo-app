@@ -828,6 +828,74 @@ export interface WeighingLot extends BaseRecord {
   saleId: string | null
 }
 
+// ------------------------------------------------------------------ ARGO Aeroagrícola (drones)
+// Dados próprios do serviço de drone: NÃO têm farmId e não fazem parte da gestão pecuária.
+// Uma fazenda cadastrada como cliente de drone fica só aqui (não vira fazenda do ARGO Fazendas).
+
+/** Produtor atendido pelo serviço de drone. */
+export interface AeroClient extends BaseRecord {
+  name: string
+  phone: string
+  city: string
+  /** CPF/CNPJ (opcional) */
+  document: string
+  notes: string
+}
+
+/** Propriedade (fazenda/sítio) de um cliente do drone. */
+export interface AeroProperty extends BaseRecord {
+  clientId: string
+  name: string
+  city: string
+  notes: string
+}
+
+/** Talhão ou pasto de uma propriedade atendida. Área em centésimos de hectare (2450 = 24,50 ha). */
+export interface AeroField extends BaseRecord {
+  clientId: string
+  propertyId: string
+  name: string
+  areaCentiHa: number | null
+  /** contorno real desenhado no mapa: pontos [longitude, latitude] (null = sem contorno) */
+  ring: [number, number][] | null
+  notes: string
+}
+
+export type AeroServiceStatus = 'agendado' | 'concluido' | 'cancelado'
+
+/** Atendimento agendado (agenda do drone). */
+export interface AeroService extends BaseRecord {
+  clientId: string
+  propertyId: string
+  fieldId: string
+  /** AAAA-MM-DD */
+  date: string
+  /** HH:MM */
+  time: string
+  /** área prevista (centésimos de ha); null = não informada */
+  plannedCentiHa: number | null
+  product: string
+  notes: string
+  status: AeroServiceStatus
+  statusReason: string
+}
+
+/** Aplicação realizada (o que foi feito de fato). Área efetivamente aplicada em centésimos de ha. */
+export interface AeroApplication extends BaseRecord {
+  /** serviço agendado a que pertence (null = atendimento lançado na hora) */
+  serviceId: string | null
+  clientId: string
+  propertyId: string
+  fieldId: string
+  /** AAAA-MM-DD */
+  date: string
+  appliedCentiHa: number
+  product: string
+  notes: string
+  status: 'ativa' | 'cancelada'
+  cancelReason: string
+}
+
 /**
  * Mapa de entidades de negócio sincronizáveis.
  * Novos módulos (animais, pastos, vendas...) entram aqui.
@@ -864,11 +932,16 @@ export interface EntityMap {
   farmMaps: FarmMap
   mapVersions: MapVersion
   weighingLots: WeighingLot
+  aeroClients: AeroClient
+  aeroProperties: AeroProperty
+  aeroFields: AeroField
+  aeroServices: AeroService
+  aeroApplications: AeroApplication
 }
 
 export type EntityName = keyof EntityMap
 
-export const ENTITY_NAMES: readonly EntityName[] = ['diagnostics', 'farms', 'pastures', 'pastureTasks', 'movements', 'clients', 'sales', 'landmarks', 'payments', 'reserveEntries', 'reserveChecks', 'responsibles', 'supplies', 'supplyMovements', 'equipments', 'fuelMovements', 'vaccinations', 'vaccinationApplications', 'fieldOperations', 'machineSessions', 'meterAdjustments', 'maintenancePlans', 'maintenanceRecords', 'machineChecklists', 'workers', 'workDays', 'workerPayments', 'mapShapes', 'farmMaps', 'mapVersions', 'weighingLots']
+export const ENTITY_NAMES: readonly EntityName[] = ['diagnostics', 'farms', 'pastures', 'pastureTasks', 'movements', 'clients', 'sales', 'landmarks', 'payments', 'reserveEntries', 'reserveChecks', 'responsibles', 'supplies', 'supplyMovements', 'equipments', 'fuelMovements', 'vaccinations', 'vaccinationApplications', 'fieldOperations', 'machineSessions', 'meterAdjustments', 'maintenancePlans', 'maintenanceRecords', 'machineChecklists', 'workers', 'workDays', 'workerPayments', 'mapShapes', 'farmMaps', 'mapVersions', 'weighingLots', 'aeroClients', 'aeroProperties', 'aeroFields', 'aeroServices', 'aeroApplications']
 
 /** Campos que o usuário informa (o resto é preenchido pelo repositório). */
 export type EntityInput<E extends EntityName> = Omit<EntityMap[E], keyof BaseRecord>

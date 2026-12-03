@@ -30,7 +30,7 @@ export function HubPage({ ids, intro }: { ids?: string[]; intro: string }) {
       <p className="visually-hidden">{intro}</p>
       {app && !ids && (
         <button type="button" className="btn btn-outline btn-block" onClick={app.switchApp} data-testid="hub-switch-app">
-          <Icon name="drone" /> Ir para o ARGO Aeroagrícola
+          <Icon name="arrows" /> Trocar de área (ARGO Aeroagrícola)
         </button>
       )}
       <div className="search-box">

@@ -4276,3 +4276,541 @@ i.flow-out,
   font-size: 17px !important;
   color: var(--cream) !important;
 }
+
+/* =====================================================================
+   ARGO Aeroagrícola — identidade preta, grafite e branca
+   (as variáveis da fazenda são redefinidas dentro de .aero; o ARGO Fazendas não muda)
+   ===================================================================== */
+.aero {
+  --bg: #000;
+  --bg-deep: #000;
+  --forest: #000;
+  --farm: #1b1b1d;
+  --vegetation: #2a2a2d;
+  --layer-1: #1a1a1c;
+  --layer-2: #242427;
+  --layer-3: #2f2f33;
+  --field: #0d0d0e;
+  --gold: #fff;
+  --gold-hi: #fff;
+  --gold-300: #f2f2f3;
+  --gold-400: #e5e5e7;
+  --gold-500: #d6d6d9;
+  --gold-600: #b8b8bc;
+  --gold-100: rgb(255 255 255 / 9%);
+  --sand: #ececee;
+  --cream: #f4f4f5;
+  --text: #fff;
+  --ink: #fff;
+  --ink-2: #d4d4d7;
+  --ink-3: #9d9da3;
+  --accent-ink: #e6e6e8;
+  --line: rgb(255 255 255 / 10%);
+  --line-2: rgb(255 255 255 / 20%);
+  --font-display: var(--font-body);
+  --shadow: none;
+  min-height: 100dvh;
+  background: #000;
+  color: #fff;
+}
+
+.aero .card {
+  background: var(--layer-1);
+}
+
+.aero .btn-gold,
+.aero .chip.active {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  box-shadow: none;
+}
+
+.aero .btn-outline {
+  background: rgb(255 255 255 / 4%);
+}
+
+.aero .status-icon {
+  background: var(--layer-2);
+  border-color: rgb(255 255 255 / 12%);
+  color: #fff;
+}
+
+.aero .section-title {
+  color: #cfcfd3;
+}
+
+.aero .section-title::after {
+  background: linear-gradient(90deg, rgb(255 255 255 / 25%), transparent);
+}
+
+.aero .input:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 16%);
+}
+
+.aero .input::placeholder {
+  color: #77777d;
+}
+
+.aero .badge-gold {
+  border-color: rgb(255 255 255 / 22%);
+}
+
+.aero .chip {
+  background: rgb(255 255 255 / 4%);
+}
+
+.aero a {
+  color: inherit;
+}
+
+/* abertura: drone branco sobre preto */
+.ae-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 26px;
+  background: #000;
+  color: #fff;
+}
+
+.ae-splash > * {
+  animation: ae-fade 0.6s var(--ease) both;
+}
+
+.ae-splash.is-leaving {
+  animation: ae-out 0.35s ease forwards;
+}
+
+@keyframes ae-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes ae-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.ae-word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: #fff;
+}
+
+.ae-word-argo {
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  margin-right: -0.2em;
+}
+
+.ae-word-sub {
+  letter-spacing: 0.12em;
+  margin-right: -0.12em;
+  font-weight: 450;
+}
+
+.ae-word-l .ae-word-argo {
+  font-size: 56px;
+}
+
+.ae-word-l .ae-word-sub {
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+.ae-word-m .ae-word-argo {
+  font-size: 30px;
+}
+
+.ae-word-m .ae-word-sub {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.ae-app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ae-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgb(0 0 0 / 92%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + 16px) 10px calc(var(--safe-left) + 16px);
+}
+
+.ae-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 4px 0 10px;
+}
+
+.ae-brand .ae-word {
+  align-items: flex-start;
+}
+
+.ae-title {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 6px 2px 0;
+}
+
+.ae-subhead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.ae-subhead h1 {
+  font-size: 22px;
+  font-weight: 750;
+  flex: 1;
+  min-width: 0;
+}
+
+.ae-back {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--layer-1);
+  border: 1px solid var(--line);
+  color: #fff;
+}
+
+.ae-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px calc(var(--safe-right) + 16px) calc(var(--tabbar-h) + var(--safe-bottom) + 24px) calc(var(--safe-left) + 16px);
+  animation: rise-in 0.35s var(--ease) both;
+}
+
+.ae-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #000;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  padding: 6px calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 6px) calc(var(--safe-left) + 8px);
+}
+
+.ae-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 58px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #9d9da3;
+  text-decoration: none;
+}
+
+.ae-tab.active {
+  color: #fff;
+  font-weight: 750;
+}
+
+.ae-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 46px;
+  height: 3px;
+  border-radius: 3px;
+  background: #fff;
+}
+
+/* Início */
+.ae-next {
+  display: grid;
+  grid-template-columns: 1fr 42%;
+  gap: 14px;
+  align-items: stretch;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--layer-1);
+  border: 1px solid var(--line);
+  color: #fff;
+  text-decoration: none;
+}
+
+.ae-next.no-shape {
+  grid-template-columns: 1fr;
+}
+
+.ae-next-eyebrow {
+  font-size: 15px;
+  color: #b5b5ba;
+}
+
+.ae-next-client {
+  font-size: 19px;
+  font-weight: 750;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ae-next-where {
+  font-size: 15px;
+  color: #b5b5ba;
+  margin-top: 4px;
+}
+
+.ae-next-when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 16px;
+}
+
+.ae-shape {
+  width: 100%;
+  height: 100%;
+  min-height: 130px;
+  border-radius: 12px;
+  background: #0b0b0c;
+  border: 1px solid var(--line);
+}
+
+.ae-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  border: 0;
+  background: #fff;
+  color: #000;
+  font-size: 19px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.aero .ae-cta {
+  color: #000;
+}
+
+.ae-cta:active {
+  transform: scale(0.98);
+}
+
+.ae-cta-sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 6px 0;
+  background: rgb(0 0 0 / 25%);
+}
+
+.ae-cta span:last-of-type {
+  flex: 1;
+}
+
+.ae-h2 {
+  font-size: 21px;
+  font-weight: 750;
+  margin: 6px 2px -4px;
+}
+
+.ae-quick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ae-quick a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 104px;
+  border-radius: 16px;
+  background: var(--layer-1);
+  border: 1px solid var(--line);
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.ae-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: #fff;
+  text-decoration: none;
+}
+
+.ae-row:last-child {
+  border-bottom: 0;
+}
+
+.ae-row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ae-row-title {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.ae-row-detail {
+  font-size: 14px;
+  color: #a5a5ab;
+  margin-top: 2px;
+}
+
+.ae-row-side {
+  text-align: right;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.ae-day {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a5a5ab;
+  margin: 6px 2px -8px;
+}
+
+.ae-big {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.farm-map.ae-map {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  background: #111;
+  height: 58dvh;
+  min-height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+/* escolha de área: Fazendas (verde/dourado) × Aeroagrícola (preto/branco) */
+.gate-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 112px;
+  padding: 16px 18px;
+  text-align: left;
+  border-radius: 22px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gate-area:active {
+  transform: scale(0.98);
+}
+
+.gate-area-farm {
+  background: linear-gradient(160deg, #1f5641, #12382b);
+  border: 1.5px solid rgb(201 164 106 / 60%);
+  color: #fff;
+}
+
+.gate-area-aero {
+  background: #000;
+  border: 1.5px solid rgb(255 255 255 / 55%);
+  color: #fff;
+}
+
+.gate-area-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+}
+
+.gate-area-farm .gate-area-logo {
+  background: rgb(0 0 0 / 22%);
+}
+
+.gate-area-farm .gate-area-logo img {
+  width: 70px;
+  height: 70px;
+}
+
+.gate-area-aero .gate-area-logo {
+  background: #161618;
+  color: #fff;
+}
+
+.gate-area-name {
+  display: block;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.gate-area-farm .gate-area-name {
+  color: var(--gold-300);
+}
+
+.gate-area-detail {
+  display: block;
+  font-size: 14px;
+  margin-top: 4px;
+  color: rgb(255 255 255 / 72%);
+}
+
+.gate-area > svg:last-child {
+  flex: none;
+  margin-left: auto;
+}
+
+.gate.gate-choose {
+  background: radial-gradient(120% 70% at 50% 0%, #1a3d31, #0a1612 55%, #000 100%);
+}
+
+html.is-aero,
+html.is-aero body {
+  background: #000;
+}
+
+.aero select.input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}

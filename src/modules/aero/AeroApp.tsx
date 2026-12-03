@@ -1,36 +1,45 @@
-import { Icon } from '../../components/Icon'
+import { useEffect, useState } from 'react'
+import { RouterProvider } from 'react-router'
+import { AeroMark, AeroWordmark } from './AeroMark'
+import { aeroRouter } from './routes'
 
 /**
- * ARGO Aeroagrícola (drones). Aplicativo separado do ARGO Fazenda, construído do zero.
- * Ainda sem funcionalidades: as telas entram conforme o projeto for enviado — nada fictício aqui.
+ * ARGO Aeroagrícola (serviço de drone). Abre com a identidade (drone branco sobre fundo preto)
+ * e segue para a tela Início. Dados próprios, separados do ARGO Fazendas.
  */
-export function AeroApp({ onSwitch }: { onSwitch: () => void }) {
+export function AeroApp() {
+  const [splash, setSplash] = useState<'on' | 'leaving' | 'off'>('on')
+
+  useEffect(() => {
+    const html = document.documentElement
+    html.classList.add('is-aero')
+    const meta = document.querySelector('meta[name="theme-color"]')
+    const prev = meta?.getAttribute('content') ?? null
+    meta?.setAttribute('content', '#000000')
+    return () => {
+      html.classList.remove('is-aero')
+      if (meta && prev) meta.setAttribute('content', prev)
+    }
+  }, [])
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setSplash('leaving'), 1200)
+    const t2 = setTimeout(() => setSplash('off'), 1550)
+    return () => {
+      clearTimeout(t1)
+      clearTimeout(t2)
+    }
+  }, [])
+
   return (
-    <div className="gate" data-testid="aero-app">
-      <div className="gate-inner">
-        <div className="gate-brand">
-          <img src={`${import.meta.env.BASE_URL}logo-mark.svg`} alt="" />
-          <div className="brand-name">ARGO</div>
-          <div className="brand-sub">Aeroagrícola</div>
+    <div className="aero" data-testid="aero-app">
+      <RouterProvider router={aeroRouter} />
+      {splash !== 'off' && (
+        <div className={`ae-splash${splash === 'leaving' ? ' is-leaving' : ''}`} data-testid="aero-splash" onClick={() => setSplash('off')}>
+          <AeroMark size={260} />
+          <AeroWordmark size="l" />
         </div>
-        <div className="card empty" style={{ textAlign: 'center' }}>
-          <div className="status-icon" style={{ margin: '0 auto' }}>
-            <Icon name="drone" size={28} />
-          </div>
-          <h1 style={{ fontSize: 22, marginTop: 10 }}>ARGO Aeroagrícola</h1>
-          <p style={{ marginTop: 14 }}>
-            <span className="badge badge-gold">
-              <Icon name="clock" size={14} /> Em construção
-            </span>
-          </p>
-          <p className="muted" style={{ marginTop: 14 }}>
-            O aplicativo de drones está sendo montado. As telas aparecem aqui conforme cada parte do projeto ficar pronta.
-          </p>
-        </div>
-        <button className="btn btn-outline-light btn-block" onClick={onSwitch} data-testid="switch-app">
-          <Icon name="arrows" /> Trocar de aplicativo
-        </button>
-      </div>
+      )}
     </div>
   )
 }

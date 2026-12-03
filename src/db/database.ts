@@ -120,6 +120,16 @@ export function createDatabase(name = DB_NAME): ArgoDatabase {
     weighingLots: 'id, farmId, status, date, createdAt, updatedAt',
   })
 
+  // v16 — ARGO Aeroagrícola (serviço de drone): clientes, propriedades, talhões, agenda e aplicações.
+  // Só tabelas novas, sem farmId (não pertencem à gestão pecuária). Nenhum dado existente é alterado.
+  db.version(16).stores({
+    aeroClients: 'id, name, createdAt, updatedAt',
+    aeroProperties: 'id, clientId, createdAt, updatedAt',
+    aeroFields: 'id, clientId, propertyId, createdAt, updatedAt',
+    aeroServices: 'id, clientId, propertyId, fieldId, status, date, createdAt, updatedAt',
+    aeroApplications: 'id, serviceId, clientId, propertyId, fieldId, date, createdAt, updatedAt',
+  })
+
   return db
 }
 

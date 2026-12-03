@@ -13,6 +13,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.34.0',
+    date: '2026-12-03',
+    title: 'ARGO Aeroagrícola: serviço de drone',
+    items: [
+      'Ao abrir: "Em qual área você quer entrar?" — ARGO Fazendas (verde e dourado) ou ARGO Aeroagrícola (preto e branco). "Trocar de área" fica em Mais, nas duas áreas.',
+      'Aeroagrícola · Início: próximo serviço da agenda (com a miniatura do talhão, se tiver contorno), botão Registrar aplicação e atalhos Agenda, Clientes e Relatórios.',
+      'Agenda: marque atendimentos (cliente, propriedade, talhão, área, dia e horário). Dá para cadastrar cliente, propriedade e talhão na hora.',
+      'Registrar aplicação: ligada a um serviço agendado ou feita na hora, com a área efetivamente aplicada. Se ficou parte para outro dia, o serviço continua na agenda.',
+      'Clientes do drone: produtor, propriedades e talhões, com contorno desenhado no satélite. Ficam só no Aeroagrícola (não viram fazenda da gestão pecuária).',
+      'Relatórios: hectares aplicados por cliente e período. Tudo salvo no aparelho, funciona sem sinal e entra no backup.',
+    ],
+  },
+  {
     version: '0.33.0',
     date: '2026-12-03',
     title: 'ARGO Fazenda e ARGO Aeroagrícola',
@@ -20,7 +33,7 @@ export const CHANGELOG: readonly ChangelogEntry[] = [
       'Ao abrir o app, escolha o aplicativo: ARGO Fazenda ou ARGO Aeroagrícola (drones).',
       'O ARGO Fazenda continua exatamente como era, com todos os dados.',
       'O ARGO Aeroagrícola está em construção: as telas de drones entram nas próximas versões.',
-      'Para trocar de aplicativo: Mais → "Ir para o ARGO Aeroagrícola", ou Configurações → "Trocar de aplicativo".',
+      'Para trocar de área: Mais → "Trocar de área", ou Configurações.',
     ],
   },
   {

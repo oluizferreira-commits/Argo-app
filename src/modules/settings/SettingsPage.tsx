@@ -63,7 +63,7 @@ function FarmSection() {
         </button>
         {app && (
           <button className="btn btn-outline btn-block" onClick={app.switchApp} data-testid="switch-app">
-            <Icon name="drone" /> Trocar de aplicativo (ARGO Aeroagrícola)
+            <Icon name="arrows" /> Trocar de área (ARGO Aeroagrícola)
           </button>
         )}
       </div>
