@@ -13,6 +13,7 @@ import { useOnline } from '../../hooks/useOnline'
 import { useStorageStatus } from '../../hooks/useStorageStatus'
 import { readFileText } from '../../platform/files'
 import { isStandalone, requestPersistentStorage } from '../../platform/storage'
+import { useAppMode } from '../../app/appMode'
 import { useFarm } from '../fazendas/FarmContext'
 
 const diagnostics = new Repository(db, 'diagnostics')
@@ -44,6 +45,7 @@ export function SettingsPage() {
 
 function FarmSection() {
   const { farm, switchFarm } = useFarm()
+  const app = useAppMode()
   return (
     <>
       <h2 className="section-title">Fazenda</h2>
@@ -59,6 +61,11 @@ function FarmSection() {
         <button className="btn btn-outline btn-block" onClick={() => void switchFarm()}>
           <Icon name="arrows" /> Trocar de fazenda
         </button>
+        {app && (
+          <button className="btn btn-outline btn-block" onClick={app.switchApp} data-testid="switch-app">
+            <Icon name="drone" /> Trocar de aplicativo (ARGO Aeroagrícola)
+          </button>
+        )}
       </div>
     </>
   )

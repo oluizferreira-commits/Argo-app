@@ -13,6 +13,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: readonly ChangelogEntry[] = [
   {
+    version: '0.33.0',
+    date: '2026-12-03',
+    title: 'ARGO Fazenda e ARGO Aeroagrícola',
+    items: [
+      'Ao abrir o app, escolha o aplicativo: ARGO Fazenda ou ARGO Aeroagrícola (drones).',
+      'O ARGO Fazenda continua exatamente como era, com todos os dados.',
+      'O ARGO Aeroagrícola está em construção: as telas de drones entram nas próximas versões.',
+      'Para trocar de aplicativo: Mais → "Ir para o ARGO Aeroagrícola", ou Configurações → "Trocar de aplicativo".',
+    ],
+  },
+  {
     version: '0.32.0',
     date: '2026-11-27',
     title: 'Perna quebrada no rebanho',

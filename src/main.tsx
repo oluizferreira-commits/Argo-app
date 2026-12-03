@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router'
+import { AppChooser } from './app/AppChooser'
 import { router } from './app/routes'
 import { db } from './db/database'
 import { getDeviceId } from './db/device'
@@ -23,9 +24,13 @@ async function boot() {
 
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <FarmGate>
-        <RouterProvider router={router} />
-      </FarmGate>
+      <AppChooser
+        farm={
+          <FarmGate>
+            <RouterProvider router={router} />
+          </FarmGate>
+        }
+      />
       <UpdatePrompt />
     </StrictMode>,
   )

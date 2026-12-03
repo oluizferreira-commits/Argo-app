@@ -1247,6 +1247,53 @@ input[type='date'].input {
   color: rgb(255 255 255 / 65%);
 }
 
+.gate-app {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 96px;
+  padding: 16px 18px;
+  text-align: left;
+  border-radius: var(--radius);
+  border: 1px solid rgb(201 163 118 / 45%);
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+.gate-app > svg {
+  flex: none;
+  color: var(--gold-300);
+}
+
+.gate-app-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: rgb(201 163 118 / 18%);
+  color: var(--gold-300);
+}
+
+.gate-app-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gate-app-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.gate-app-detail {
+  font-size: 14px;
+  color: rgb(255 255 255 / 70%);
+}
+
 .btn-outline-light {
   background: transparent;
   color: var(--gold-300);
